@@ -4987,6 +4987,9 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
         std::max(max_semi_space_size_, DefaultMinSemiSpaceSize());
     max_semi_space_size_ =
         RoundDown<PageMetadata::kPageSize>(max_semi_space_size_);
+    // Debug: print resolved max_semi_space_size value
+    PrintF("V8 Heap Config: max_semi_space_size_ = %zu bytes (%.1f MB) (from --max-semi-space-size flag: %zu MB)\n",
+           max_semi_space_size_, max_semi_space_size_ / 1024.0 / 1024.0, v8_flags.max_semi_space_size);
   }
 
   // Initialize max_old_generation_size_ and max_global_memory_.
@@ -5014,6 +5017,10 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
         RoundDown<PageMetadata::kPageSize>(max_old_generation_size);
 
     SetOldGenerationAndGlobalMaximumSize(max_old_generation_size);
+
+    // Debug: print resolved max_old_generation_size value
+    PrintF("V8 Heap Config: max_old_generation_size = %zu bytes (%.1f MB) (from --max-old-space-size flag: %zu MB)\n",
+           max_old_generation_size, max_old_generation_size / 1024.0 / 1024.0, v8_flags.max_old_space_size);
   }
 
   CHECK_IMPLIES(
