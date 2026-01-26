@@ -5256,6 +5256,10 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
     // exceed half the max heap size.
     CHECK_LE(max_semi_space_size_,
              max_possible_heap_size / (v8_flags.minor_ms ? 1 : 2));
+
+    // Debug: print resolved max_semi_space_size value
+    PrintF("V8 Heap Config: max_semi_space_size_ = %zu bytes (%.1f MB) (from --max-semi-space-size flag: %zu MB)\n",
+           max_semi_space_size_, max_semi_space_size_ / 1024.0 / 1024.0, v8_flags.max_semi_space_size);
   }
 
   // Initialize max_old_generation_size_ and max_global_memory_.
@@ -5286,6 +5290,10 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
 
     SetOldGenerationAndGlobalMaximumSize(
         max_old_generation_size, constraints.physical_memory_size_in_bytes());
+
+    // Debug: print resolved max_old_generation_size value
+    PrintF("V8 Heap Config: max_old_generation_size = %zu bytes (%.1f MB) (from --max-old-space-size flag: %zu MB)\n",
+           max_old_generation_size, max_old_generation_size / 1024.0 / 1024.0, v8_flags.max_old_space_size);
   }
 
   CHECK_IMPLIES(
