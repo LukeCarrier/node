@@ -25,6 +25,9 @@
 !.yamllint.yaml
 !.configurations/
 
+# Explicitly ignore direnv configuration
+.envrc
+
 # === Rules for root dir ===
 /core
 /vgcore.*
